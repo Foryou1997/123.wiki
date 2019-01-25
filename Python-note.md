@@ -180,7 +180,14 @@ port 是SSH Sever监听的端口，如果不指定，就默认为22<br />
 注意：<br />
 ssh这个终端命令只能在Linux中或者Unix系统中使用<br />
 如果在Windows系统中，可以安装PuTTY或者XShell客户端软件即可<br />
-
+ifconfig | grep inet <br />
+sudo shutdown -r now ;sudo是超级用户权限<br />
+3）Windows下SSH客户端的安装<br />
+### 3.2 scp(掌握)
+* scp就是secure copy 远程复制，是一个Linux下用来进行远程拷贝文件的命令。<br />
+* 他的地址格式与ssh基本相同，需要注意的是，在指定端口时用的时大写的-P而不是小写的。<br />
+把本地当前目录下的 01.py文件复制到远程家目录下的Desktop/01.py <br />
+`scp -P port 01.py user@remote:Desktop/01.py`
 
 
 
