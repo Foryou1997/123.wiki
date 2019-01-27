@@ -13,4 +13,18 @@ FileZilla<br/>
 ### 3.3 SSH高级（知道）
 * 免密码登录
 * 配置别名
-1）免密码登录
+1）免密码登录<br/>
+步骤<br/>
+* 配置公钥：执行ssh-kengen 即可生成SSH钥匙，一路回车即可
+* 上传公钥到服务器：执行ssh-copy-id -p port user@remote,可以让远程服务器记住我们的公司
+* 示意图：文件夹
+非对称加密算法：使用公钥加密的算法，使用私钥进行解密，使用私钥加密的数据，需要使用公钥解密。<br/>
+2)配置别名<br/>
+每次都输入port user remote ，时间久了会觉得很麻烦。配置别名可以让我们进一步偷懒，譬如用 scp mac来代替一长串。<br/>
+在~/.ssh/config 里追加以下内容：<br/>
+Host mac<br/>
+     Hostname ip地址<br/>
+     User itheima<br/>
+     port 22<br/>
+保存之后就可以用 ssh mac 登录了。<br/>
+
