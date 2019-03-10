@@ -28,3 +28,81 @@ C语言允许宏带有参数，在宏定义中的参数称为形式参数，在�
 * 预处理程序提供了条件编译的功能，可以按不同的条件去编译不同的程序部分，因而产生不同的目标代码文件，这对于程序的移植和调试时很有用的。
 * 条件编译：# ifdef 标识符 程序段1 #else 程序段2 # endif
 # 结构体
+将不同类型的数据组合成一个有机的整体，以便于引用。<br/>
+定义一个结构的一般形式：<br/>
+struct 结构名<br/>
+{<br/>
+成员表列；<br/>
+int num;<br/>
+char name[20];<br/>
+char sex;<br/>
+int age;<br/>
+float score;<br/>
+char addr[30];<br/>
+}student1，student2<br/>
+成员表列由若干个成员组成， 每个成员都是该结构的一个组成部分，对每个成员也必须作类型说明，其形式为：类型说明符 成员名；<br/>
+* 先声明结构体类型再定义变量名
+struct student student1,student2;<br/>
+定义了student12为struct student类型的变量，即他们具有struct student类型的结构；<br/>
+* 可以直接定义结构体变量 没有名称
+* 结构的嵌套
+`
+struct date
+{
+int month;
+int day;
+int year;
+}
+struct 
+{
+int num;
+char name[20];
+char sex;
+struct date birthday;
+float score;
+}boy1,boy2;
+`
+正确引用结构体变量中成员的方式为 结构体变量名.成员名<br/>
+student1.num表示student1变量中的num成员，即student1的num项，可以对变量的成员赋值，例如studnet1.num=100;<br/>
+"."是成员运算符，它在所有的运算符中的优先级最高，因此可以把student1.num作为一个整体来看待。<br/>
+* 如果成员本身又属一个结构体类型， 则要用若干成员运算符一级一级的找到最低的一级的成员，只能对最低级的成员进行赋值或存取以及运算
+* student1.num student1.birthday.month
+* 对结构体变量的成员可以像普通变量一样进行各种运算（根据其类型决定可以进行的运算）
+student2.score=student1.score;<br/>
+sum=student1.score+student1.score;<br/>
+student1.age++;<br/>
+++student2.age;<br/>
+可以引用结构体变量成员的地址，也可以引用结构体变量的地址。<br/>
+但是不能scanf("%d,%s,%c,%d,%f,%s",&student1);结构体变量的地址主要用作函数参数，传递结构体变量的地址；<br/>
+`
+struct student
+{
+ int num;
+char *name;
+char sex;
+float score;
+}boy1,boy2={102,"Jane",'M',98.5};
+`
+一个结果体变量可以存放一组数据，如果有10个学生的数据需要参加运算，显然应该用数组，这就是结构体数组，结构体数组与以前介绍过的数值型数组不同之处在于每个数组元素都是一个结构体类型的数据，他们都分别包括各个成员（分量）项。<br/>
+`
+struct student
+{
+ int num;
+char name[20];
+char sex;
+int age;
+float score;
+char addr[30];
+}stu[2]={{101,""},{}};
+`
+一个结构体变量的指针就是该结构体变量所占内存段的起始地址，可以设一个指针变量，用来指向一个结构体变量，此时该指针变量的值是结构体变量的起始地址。结构指针变量说明的一般形式为：struct 结构名*结构指针变量名.赋值是把结构变量的首地址赋予该指针变量，不能把结构名赋予该指针变量。<br/>
+结构名和结构变量是两个不同的概念，不能混淆，结构名只能表示一个结构形式，编译系统并不对它分配内存空间，只有当某变量被说明为这种类型的结构时，才对该变量分配存储空间。指向结构体类型数据的指针，其访问的一般形式为：（*结构体指针变量）.成员名或结构指针变量->成员名<br/>
+将一个结构体变量的值传递给另一个函数有三个方法：1）用结构体变量的成员作参数2）用结构体变量作实参3）用指向结构体变量或数组的指针作实参，将结构体变量或数组的地址传给形参；<br/>
+### malloc 函数
+void *malloc(unsigned int size);=在内存的动态存储区中分配一个长度为size的连续空间，此函数的返回值是一个指向分配域起始地址的指针，类型为void，如果此函数未能成功执行， 则返回空指针。<br/>
+### calloc函数
+void *calloc(unsigned n,unsigned size)；其作用实在内存的动态存储区中分配n个长度为size的连续空间，函数返回一个指向分配域起始地址的指针，如果分配不成功，则返回NULL，用calloc函数可以为一维数组开辟动态存储空间，n为数组元素的个数，每个元素长度为size.<br/>
+### free函数
+函数原型为void free(void *p),其作用是释放由P指向的内存区，使这部分内存区能被其他变量使用， p是最近一次调用malloc或calloc函数时返回的值。free函数无返回值。<br/>
+
+
