@@ -14,5 +14,6 @@ aside元素：<br/>
 post get<br/>
 ### CSS基础语法<br/>
 属性大于1之后，属性之间用分号隔开，如果值大于1个单词，则需要加上引号，p{font-family:"sans serif"}
-
+### CSS定位
+1.css position属性，static,relative,absolute,fixed
 
